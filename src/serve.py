@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 from datetime import datetime
 
@@ -15,7 +16,7 @@ FEATURES = [
     "Global_active_power_roll_mean_24h", "Global_active_power_roll_std_24h",
 ]
 
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
+mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
 client = MlflowClient()
 state = {}
 

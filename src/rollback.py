@@ -1,10 +1,11 @@
+import os
 import sys
 
 import mlflow
 from mlflow import MlflowClient
 
 MODEL_NAME = "electricity-forecaster"
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
+mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
 client = MlflowClient()
 
 if len(sys.argv) != 2:

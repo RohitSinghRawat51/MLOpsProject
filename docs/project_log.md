@@ -125,3 +125,7 @@
 - Start with: uvicorn serve:app --app-dir src --port 8000. Interactive docs at /docs.
 - Checked: features built from raw history equal features.py output; invalid inputs return 422.
 - To do: separate registry name for simulated-drift experiments so they never feed the serving model.
+
+## Preparing for containers (Step 54)
+- mlflow.db stores Windows absolute paths, which a Linux container cannot open. Plan: an MLflow server container owns the registry (backend store + artifacts via --serve-artifacts); the API and pipeline containers connect over HTTP.
+- serve.py, pipeline.py and rollback.py now read MLFLOW_TRACKING_URI (default sqlite:///mlflow.db). Tested against a local MLflow server: models registered, gated and served through it.

@@ -1,3 +1,4 @@
+import os
 import mlflow
 import pandas as pd
 from mlflow import MlflowClient
@@ -21,7 +22,7 @@ ALARM_END = pd.Timestamp("2010-05-07")   # first alarm (Step 48)
 WAIT_DAYS, WINDOW_DAYS, SHADOW_DAYS = 28, 180, 28   # chosen from the Step 51 sweep (one scenario)
 MIN_GAIN = 0.05
 
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
+mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
 mlflow.set_experiment("electricity-forecasting")
 client = MlflowClient()
 
