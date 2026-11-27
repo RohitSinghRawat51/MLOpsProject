@@ -78,7 +78,8 @@ champ_v = champion_version()
 champion = mlflow.sklearn.load_model(f"models:/{MODEL_NAME}@champion")
 print(f"Current champion: v{champ_v}")
 
-# 3. Alarm happened at ALARM_END; wait for labels, retrain a challenger on recent data.
+# 3. Alarm happened at ALARM_END; wait for labels, retrain a challenger 65
+# .on recent data.
 stream = make_drifted_prod(KIND, DRIFT_START)
 history = pd.concat([train, val, stream])
 t_retrain = ALARM_END + pd.Timedelta(days=WAIT_DAYS)

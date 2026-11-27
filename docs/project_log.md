@@ -129,3 +129,8 @@
 ## Preparing for containers (Step 54)
 - mlflow.db stores Windows absolute paths, which a Linux container cannot open. Plan: an MLflow server container owns the registry (backend store + artifacts via --serve-artifacts); the API and pipeline containers connect over HTTP.
 - serve.py, pipeline.py and rollback.py now read MLFLOW_TRACKING_URI (default sqlite:///mlflow.db). Tested against a local MLflow server: models registered, gated and served through it.
+
+## Docker first run (Steps 55-56)
+- Image built; MLflow server healthy with --allowed-hosts (confirmed in the log); the API container reached MLflow over the compose network.
+- First run failed: the init job exited 0 without registering a model (the --init-only block in pipeline.py sat before the registration code), so the API crashed on an empty registry.
+- Fix: dedicated src/init_champion.py (registers v1 as champion; safe to re-run). pipeline.py no longer has --init-only.
