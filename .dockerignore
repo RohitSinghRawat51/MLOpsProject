@@ -1,0 +1,9 @@
+.venv/
+.git/
+data/
+mlruns/
+mlflow.db
+docs/
+__pycache__/
+*.pyc
+.vscode/

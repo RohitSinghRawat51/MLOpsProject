@@ -1,0 +1,7 @@
+mlflow
+scikit-learn
+pandas
+numpy
+scipy
+fastapi
+uvicorn
