@@ -134,3 +134,8 @@
 - Image built; MLflow server healthy with --allowed-hosts (confirmed in the log); the API container reached MLflow over the compose network.
 - First run failed: the init job exited 0 without registering a model (the --init-only block in pipeline.py sat before the registration code), so the API crashed on an empty registry.
 - Fix: dedicated src/init_champion.py (registers v1 as champion; safe to re-run). pipeline.py no longer has --init-only.
+
+## CI/CD (Step 57, .github/workflows/ci.yml, tests/)
+- Docker stack verified locally: mlflow healthy, init registers v1 as champion through the MLflow server, API serves it; docker compose run retrain promotes v2 and POST /reload swaps it without a restart.
+- GitHub Actions on push to main and on pull requests: (1) lint for syntax errors/undefined names + 8 pytest tests (promotion gate behaviour, served-vs-training feature equality, PSI of a sample with itself, drift injector); (2) full-stack job on synthetic data: docker compose up, wait for /health, POST /forecast.
+- The tests guard the two silent-failure risks: a wrong promotion rule, and train/serve feature skew.
